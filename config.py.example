@@ -1,0 +1,82 @@
+"""
+Configuration file for Entry Pass Generator
+IMPORTANT: Copy this file to config.py and update the settings
+"""
+
+import os
+
+# Email Configuration
+EMAIL_CONFIG = {
+    # SMTP Server Settings
+    # For Gmail: 'smtp.gmail.com', port 587
+    # For Outlook: 'smtp.office365.com', port 587
+    # For Yahoo: 'smtp.mail.yahoo.com', port 587
+    'smtp_server': 'smtp.gmail.com',
+    'smtp_port': 587,  # 587 for TLS, 465 for SSL
+
+    # Sender Credentials
+    # IMPORTANT: For Gmail, you need to use an "App Password" instead of your regular password
+    # To generate an App Password:
+    # 1. Go to your Google Account settings
+    # 2. Select Security > 2-Step Verification
+    # 3. At the bottom, select App passwords
+    # 4. Generate a new app password for "Mail"
+    'sender_email': 'your-email@gmail.com',  # UPDATE THIS
+    'sender_password': 'your-app-password',  # UPDATE THIS - Use App Password for Gmail
+
+    # Email sending settings
+    'batch_size': 50,  # Number of emails to send in each batch
+    'batch_delay': 60,  # Delay in seconds between batches (to avoid rate limiting)
+    'retry_count': 3,  # Number of retries for failed emails
+    'retry_delay': 2,  # Initial delay between retries in seconds
+}
+
+# File Paths
+FILE_PATHS = {
+    'excel_file': 'responses.xlsx',
+    'output_dir': 'generated_passes',  # Directory to store generated PDFs
+    'log_file': 'generation_log.csv',  # Log file to track generation and email status
+}
+
+# Event Details (these are fixed in the template)
+EVENT_CONFIG = {
+    'event_name': 'National One Health Mission Assembly 2025',
+    'event_dates': '20 - 21 Nov 2025',
+    'entrance_gate': 'Gate 07',
+}
+
+# Processing Options
+PROCESSING_OPTIONS = {
+    'generate_pdfs': True,  # Set to False if you only want to generate PDFs without sending emails
+    'send_emails': True,  # Set to False if you only want to generate PDFs without sending emails
+    'test_mode': False,  # Set to True to process only first 5 records for testing
+    'test_email': None,  # Set to an email address to send all test emails to this address
+    'skip_existing': True,  # Skip generating PDFs if they already exist
+    'clean_data': True,  # Remove rows with missing critical data
+}
+
+# Excel Column Names (update if your Excel has different column names)
+EXCEL_COLUMNS = {
+    'name': 'Full Name (Please enter Full Name as per a valid Government ID Proof)',
+    'organization': 'Ministry/State/Industry/Department',
+    'designation': 'Designation',
+    'email': 'Email ID',
+    'phone': 'Phone Number',
+}
+
+
+# Environment Variables (optional - can override config settings)
+def load_from_env():
+    """Load configuration from environment variables if available"""
+    if os.getenv('SMTP_SERVER'):
+        EMAIL_CONFIG['smtp_server'] = os.getenv('SMTP_SERVER')
+    if os.getenv('SMTP_PORT'):
+        EMAIL_CONFIG['smtp_port'] = int(os.getenv('SMTP_PORT'))
+    if os.getenv('SENDER_EMAIL'):
+        EMAIL_CONFIG['sender_email'] = os.getenv('SENDER_EMAIL')
+    if os.getenv('SENDER_PASSWORD'):
+        EMAIL_CONFIG['sender_password'] = os.getenv('SENDER_PASSWORD')
+
+
+# Call this function to load environment variables
+load_from_env()
